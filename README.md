@@ -22,11 +22,11 @@ Shellman 7.0.0 supports POSIX `sh` scripting alongside Bash. The snippets have b
 
 The extension provides snippets for the VS Code `shellscript` language mode; it does not automatically select snippets based on the script's shebang. Not every snippet is POSIX-compatible. Check the generated code and its dependencies for your target shell and operating system.
 
-![for in range](images/for.gif)
+![for in range](https://github.com/yousefvand/shellman/raw/master/images/for.gif)
 
-![math square root](images/math.gif)
+![math square root](https://github.com/yousefvand/shellman/raw/master/images/math.gif)
 
-![fn/fx: simple banner](images/banner.gif)
+![fn/fx: simple banner](https://github.com/yousefvand/shellman/raw/master/images/banner.gif)
 
 Instead of language specific syntax, here `Shell Scripting`, `Shellman` focuses on programming concepts. These concepts are grouped under `namespaces`. For example `string` namespace to name a few contains:
 
@@ -42,9 +42,9 @@ to activate desired `snippet` you need to type `string` and select desired `snip
 
 Sometimes doing a job takes more than a `snippet`. `Shellman` has ready to use functions to put into your code if you type `fn`, and selected function usage is available after typing `fx`. For example the function to create a banner with desired text can be accessed via `fn banner simple` and to call this function the `snippet` is `fx banner simple`. Pass required parameters and a banner with your text would be printed.
 
-### List of [commands](COMMANDS.md)
+### List of [commands](https://github.com/yousefvand/shellman/blob/master/COMMANDS.md)
 
-### [Full release Notes](CHANGELOG.md)
+### [Full release Notes](https://github.com/yousefvand/shellman/blob/master/CHANGELOG.md)
 
 ### [Contribution](https://github.com/yousefvand/shellman/blob/master/nsroot/README.md)
 
@@ -97,4 +97,11 @@ for test in scripts/tests/test-*.sh; do
 done
 ```
 
-For the development directory layout, strict validation prerequisites and further release instructions, see [Development tools](scripts/README.md). Full strict validation and VS Code integration testing remain release prerequisites.
+For the development directory layout, strict validation prerequisites and further release instructions, see [Development tools](https://github.com/yousefvand/shellman/blob/master/scripts/README.md). Full strict validation and VS Code integration testing remain release prerequisites.
+
+To build and verify a local Marketplace package (documentation links are already absolute):
+
+```sh
+npx --no-install vsce package --no-rewrite-relative-links
+python3 scripts/release/verify-vsix.py shellman-7.0.0.vsix
+```

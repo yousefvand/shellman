@@ -116,7 +116,7 @@ Now there is a `input` namespace for getting user input:
 - Updated `summary` snippet to include exit codes.
 - Added `loop` to `while` and `until` prefix.
 - Added samples:
-  - Step by step [sample script](samples/backup-tool) tutorial.
+  - Step by step [sample script](https://github.com/yousefvand/shellman/blob/master/samples/backup-tool) tutorial.
 
 ## 4.6.0
 
@@ -126,8 +126,8 @@ Now there is a `input` namespace for getting user input:
   - `CTRL+C`: Run commands when script is interrupted.
 - Animation
   - Define animation frame.
-  - Call `animate` function. Check [sample animations](samples/animation/funny-cat.sh).
-  - pacman animation for texts. Check [sample animations](samples/animation/pacman.sh).
+  - Call `animate` function. Check [sample animations](https://github.com/yousefvand/shellman/blob/master/samples/animation/funny-cat.sh).
+  - pacman animation for texts. Check [sample animations](https://github.com/yousefvand/shellman/blob/master/samples/animation/pacman.sh).
 - String
   - Concat: Concatenate two strings.
 

@@ -12,6 +12,14 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = {'package.json', 'README.md', 'CHANGELOG.md', 'COMMANDS.md',
           'LICENSE.md', 'images/icon.png', 'images/banner.gif', 'images/for.gif',
           'images/math.gif', 'snippets/snippets.json'}
+# VSCE normalizes these two archive paths, not the source filenames.
+ARCHIVE_NAMES = {'README.md': 'readme.md', 'CHANGELOG.md': 'changelog.md'}
+
+
+def archive_name(name):
+    return 'extension/' + ARCHIVE_NAMES.get(name, name)
+
+
 METADATA = {'[Content_Types].xml', 'extension.vsixmanifest'}
 
 
@@ -29,7 +37,7 @@ def verify(path):
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError('duplicate ZIP member')
-        expected = METADATA | {'extension/' + name for name in ASSETS}
+        expected = METADATA | {archive_name(name) for name in ASSETS}
         allowed_dirs = {'extension/', 'extension/images/', 'extension/snippets/'}
         actual = set(names) - allowed_dirs
         if actual != expected:
@@ -44,7 +52,7 @@ def verify(path):
         if archive.testzip() is not None:
             raise ValueError('ZIP CRC failure')
         for name in ASSETS:
-            data = archive.read('extension/' + name)
+            data = archive.read(archive_name(name))
             if name == 'package.json':
                 if json.loads(data, object_pairs_hook=unique_object) != json.loads((ROOT / name).read_bytes(), object_pairs_hook=unique_object):
                     raise ValueError('package.json differs from source')

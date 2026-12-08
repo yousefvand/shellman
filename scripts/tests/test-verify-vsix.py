@@ -20,7 +20,7 @@ class VerifyTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / 'fixture.vsix'
-        self.files = {'extension/' + n: (ROOT / n).read_bytes() for n in verifier.ASSETS}
+        self.files = {verifier.archive_name(n): (ROOT / n).read_bytes() for n in verifier.ASSETS}
         p = json.loads((ROOT / 'package.json').read_bytes())
         self.files['extension.vsixmanifest'] = f'<PackageManifest><Metadata><Identity Id="{p["name"]}" Version="{p["version"]}" Publisher="{p["publisher"]}"/></Metadata></PackageManifest>'.encode()
         self.files['[Content_Types].xml'] = b'<Types/>'
@@ -45,6 +45,20 @@ class VerifyTest(unittest.TestCase):
         self.files['extension/images/'] = b''
         self.write()
         verifier.verify(self.path)
+
+    def test_document_names(self):
+        self.assertIn('extension/readme.md', self.files)
+        self.assertIn('extension/changelog.md', self.files)
+        self.files['extension/README.md'] = self.files.pop('extension/readme.md')
+        self.reject()
+
+    def test_changed_readme(self):
+        self.files['extension/readme.md'] = b'changed'
+        self.reject()
+
+    def test_unexpected_test_script(self):
+        self.files['extension/test.sh'] = b'#!/bin/sh\n'
+        self.reject()
 
     def test_missing_asset(self):
         del self.files['extension/images/icon.png']
