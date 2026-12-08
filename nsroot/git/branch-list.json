@@ -1,5 +1,5 @@
 {
   "prefix": "git branch list",
   "body": "git branch\n",
-  "description": "list all branches."
+  "description": "list local branches (not remote-tracking branches)."
 }

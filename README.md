@@ -8,9 +8,19 @@
 
 ## Shell scripting snippet
 
-Learn easy Shell Scripting with `Shellman`, examples included. [Download](https://github.com/yousefvand/shellman-ebook) free ebook (pdf, epub). Reading the `Basics` part of the book is strongly recommended if you are new to `Shell Scripting`. Finally first edition of the ebook published.
+Learn easy Shell Scripting with `Shellman`, examples included. [Download](https://github.com/yousefvand/shellman-ebook) free ebook (pdf, epub). Reading the `Basics` part of the book is strongly recommended if you are new to `Shell Scripting`.
 
 Read [Shellman story on medium](https://medium.com/@remisa.yousefvand/shellman-reborn-f2cc948ce3fc) (3 min read).
+
+## POSIX sh and Bash support
+
+Shellman 7.0.0 supports POSIX `sh` scripting alongside Bash. The snippets have been reviewed for correctness and improved portability, using POSIX shell syntax wherever practical and removing unnecessary Bash-specific constructs (bashisms).
+
+- For portable shell scripts, use `#!/bin/sh` and choose snippets compatible with POSIX `sh`.
+- Bash-specific features remain available, including indexed arrays. The array snippets identify their Bash requirements in the generated code; some require Bash 4.4 or newer. Use `#!/usr/bin/env bash` when using Bash-specific snippets.
+- POSIX shell syntax does not guarantee portability of external commands. Some snippets require additional utilities (such as `curl`, `git`, or `bc`), particular command options, or platform-specific tools.
+
+The extension provides snippets for the VS Code `shellscript` language mode; it does not automatically select snippets based on the script's shebang. Not every snippet is POSIX-compatible. Check the generated code and its dependencies for your target shell and operating system.
 
 ![for in range](images/for.gif)
 
@@ -36,11 +46,55 @@ Sometimes doing a job takes more than a `snippet`. `Shellman` has ready to use f
 
 ### [Full release Notes](CHANGELOG.md)
 
-### [Contribution](nsroot/README.md)
+### [Contribution](https://github.com/yousefvand/shellman/blob/master/nsroot/README.md)
 
-### Latest release Notes
+## Development and release
 
-## 6.0.0
+Run the following commands from the repository root. Go is required to generate snippets and run the Go tests. The build and release tools use Bash; release verification and maintainer tests also use Python 3 and, where required, Node.js/npm. These are development tools, not dependencies of the installed VS Code extension.
 
-- `shellcheck` compatible (99.99%)
-- Fixes issue #52, #53
+### Generate snippets and command documentation
+
+```sh
+go run build.go
+```
+
+This regenerates `snippets/snippets.json` and `COMMANDS.md` from `nsroot/`.
+
+### Run the Go regression tests
+
+```sh
+go test ./...
+```
+
+### Build generator binaries for all supported targets
+
+```sh
+bash scripts/build/make-binaries.sh --all
+```
+
+The binaries are written to `bin/`.
+
+### Preview the release plan
+
+```sh
+bash scripts/release/publish.sh vscode open-vsx
+```
+
+This command only prints the publication plan; it does not publish to either marketplace. Actual publication requires `--execute`, the required release artifacts, validation and credentials. For the available options, run:
+
+```sh
+bash scripts/release/publish.sh --help
+```
+
+### Maintainer tests
+
+```sh
+for test in scripts/tests/test-*.py; do
+    python3 -B "$test" || exit 1
+done
+for test in scripts/tests/test-*.sh; do
+    bash "$test" || exit 1
+done
+```
+
+For the development directory layout, strict validation prerequisites and further release instructions, see [Development tools](scripts/README.md). Full strict validation and VS Code integration testing remain release prerequisites.

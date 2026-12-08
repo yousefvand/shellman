@@ -1,5 +1,5 @@
 {
   "prefix": "git patch create",
   "body": "git diff > \"${1|/path/to/patch1.patch,${patchPath}|}\"\n",
-  "description": "create a patch from changes"
+  "description": "write unstaged tracked changes to a patch file (excludes staged and untracked changes; overwrites destination)"
 }

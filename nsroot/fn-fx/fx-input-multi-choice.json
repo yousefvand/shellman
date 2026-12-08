@@ -4,9 +4,12 @@
     "fx input multichoice"
   ],
   "body": [
-    "# Usage: multiChoice \"header message\" resultArray \"comma separated options\" \"comma separated default values\"",
-    "multiChoice \"${1:Select options:}\" ${2:result} \"One 1;Two 2;Three 3\" \"1;0;1\"",
-    "echo \"${${2}[@]}\"\n"
+    "# Usage: multiChoice \"header message\" resultArray \"semicolon separated options\" \"semicolon separated default values\"",
+    "if multiChoice \"${1:Select options:}\" \"${2:result}\" \"One 1;Two 2;Three 3\" \"1;0;1\"; then",
+    "\t(IFS=' '; printf '%s\\n' \"\\${${2}[*]}\")",
+    "else",
+    "\t(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "call input multichoice function"
 }

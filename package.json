@@ -2,7 +2,7 @@
   "name": "shellman",
   "displayName": "shellman",
   "description": "Shell script snippet",
-  "version": "6.0.0",
+  "version": "7.0.0",
   "publisher": "Remisa",
   "icon": "images/icon.png",
   "license": "SEE LICENSE IN LICENSE.md",
@@ -29,10 +29,7 @@
     ]
   },
   "devDependencies": {
-    "path": "^0.12.7"
-  },
-  "dependencies": {
-    "@vscode/vsce": "^2.29.0",
-    "ovsx": "^0.9.1"
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.4.0"
   }
 }

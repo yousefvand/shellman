@@ -1,5 +1,5 @@
 {
   "prefix": "string toUpper",
-  "body": "${1:toUpper}=\\$(echo -e \"\\${${2:string}}\" | tr '[:lower:]' '[:upper:]')\n",
+  "body": "${1:toUpper}=\\$(printf '%s\\n' \"\\${${2:string}}\" | tr '[:lower:]' '[:upper:]')\n",
   "description": "convert string to uppercase"
 }

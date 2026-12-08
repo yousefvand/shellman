@@ -3,16 +3,20 @@
   "body": [
     "# Usage: urlencode url",
     "function urlencode () {",
+    "\tif (( \\$# != 1 )); then",
+    "\t\tprintf '%s\\\\n' 'urlencode: expected exactly one argument' >&2",
+    "\t\treturn 2",
+    "\tfi",
     "\tlocal LC_ALL=C",
-    "\tlocal c i n=\\${#1}",
+    "\tlocal c i n=\\${#1\\}",
     "\tfor (( i=0; i<n; i++ )); do",
-    "\t\tc=\"\\${1:i:1}\"",
+    "\t\tc=\"\\${1:i:1\\}\"",
     "\t\tcase \"\\$c\" in",
-    "\t\t\t[[:alnum:].~_-]) printf '%s' \"\\$c\" ;;",
-    "\t\t\t*) printf '%%%02x' \"'\\$c\" ;;",
+    "\t\t\t[[:alnum:].~_-]) printf '%s' \"\\$c\" || return ;;",
+    "\t\t\t*) printf '%%%02x' \"'\\$c\" || return ;;",
     "\t\tesac",
-    "\tdone", 
-    "}\n"
+    "\tdone",
+    "\\}\n"
   ],
   "description": "encodes URL"
 }

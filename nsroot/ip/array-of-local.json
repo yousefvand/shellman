@@ -1,5 +1,25 @@
 {
   "prefix": "ip local IPs",
-  "body": "${1:IPs}=\\$(hostname)\n",
-  "description": "array of local IPs"
+  "body": [
+    "if",
+    "\t# shellcheck disable=SC2050",
+    "\t[ \"${1:IPs}\" = shellman_ip_addresses ]; then",
+    "\tprintf '%s\\n' 'shellman_ip_addresses is a reserved temporary name' >&2",
+    "\t(exit 2)",
+    "elif shellman_ip_addresses=\\$(hostname -I); then",
+    "\twhile [ \"\\${shellman_ip_addresses% }\" != \"$shellman_ip_addresses\" ]; do",
+    "\t\tshellman_ip_addresses=\\${shellman_ip_addresses% }",
+    "\tdone",
+    "\tif [ -z \"$shellman_ip_addresses\" ]; then",
+    "\t\t${1}=()",
+    "\telif [ -n \"\\${ZSH_VERSION:-}\" ]; then",
+    "\t\tIFS=\" \" read -r -A ${1} <<< \"$shellman_ip_addresses\"",
+    "\telse",
+    "\t\tIFS=\" \" read -r -a ${1} <<< \"$shellman_ip_addresses\"",
+    "\tfi",
+    "else",
+    "\tfalse",
+    "fi\n"
+  ],
+  "description": "array of local IPs (output name shellman_ip_addresses is reserved)"
 }

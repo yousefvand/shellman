@@ -1,12 +1,16 @@
 {
   "prefix": "array reverse",
   "body": [
-    "for((i=\\${#${1:myArray}[@]}-1;i>=0;i--)); do",
-    "\t${2:reversed}+=(\"\\${${1:myArray}[i]}\")",
-    "done",
-    "",
-    "unset \"${1:myArray}\" # optional",
-    "echo \"\\${${2:reversed}[@]}\"",
+    "# Bash 4.4+: indexed arrays, C-style for loops and NUL-delimited readarray.",
+    "# shellcheck disable=SC2050 # compare expanded snippet variable names",
+    "readarray -d '' -t ${2:reversed} < <(",
+    "  set -- \"\\${${1:myArray}[@]}\"",
+    "  for ((_shellman_reverse_index=\\${#}; _shellman_reverse_index>0; _shellman_reverse_index--)); do",
+    "    printf '%s\\0' \"\\${!_shellman_reverse_index}\" || exit",
+    "  done",
+    ") && wait \"\\$!\" &&",
+    "{ [ '${1:myArray}' = '${2:reversed}' ] || unset \"${1:myArray}\"; } && # optional",
+    "(IFS=' '; printf '%s\\n' \"\\${${2:reversed}[*]}\")",
     ""
   ],
   "description": "reverse order of array elements"

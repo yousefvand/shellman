@@ -1,8 +1,11 @@
 {
   "prefix": "system distro name",
   "body": [
-    "${1:distroName}=\\$(lsb_release -i | awk '{print \\$3}')",
-    "${2:echo \"\\${${1:distroName}\\}\"}\n"
+    "if ${1:distroName}=\\$(lsb_release -is); then",
+    "\t${2:echo \"\\${${1:distroName}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "OS ID (i.e. Ubuntu)"
 }

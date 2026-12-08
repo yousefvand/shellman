@@ -1,7 +1,27 @@
 {
-  "prefix": ["string substring count", "string substring frequency"],
+  "prefix": [
+    "string substring count",
+    "string substring frequency"
+  ],
   "body": [
-    "tmp=\"\\${${1:string}//\\$${2:substring}\\}\" && ${3:frequency}=\\$(((\\${#${1}\\} - \\${#tmp\\}) / \\${#${2:substring}}))",
+    "${3:frequency}=\\$(",
+    "\tset -- \"\\$${1:string}\" \"\\$${2:substring}\"",
+    "\tshellman_rest=\"\\$1\"",
+    "\tshellman_needle=\"\\$2\"",
+    "\tshellman_count=0",
+    "\tif [ -n \"\\$shellman_needle\" ]; then",
+    "\t\twhile :; do",
+    "\t\t\tcase \"\\$shellman_rest\" in",
+    "\t\t\t\t*\"\\$shellman_needle\"*)",
+    "\t\t\t\t\tshellman_rest=\\${shellman_rest#*\"\\$shellman_needle\"\\}",
+    "\t\t\t\t\tshellman_count=\\$((shellman_count + 1))",
+    "\t\t\t\t\t;;",
+    "\t\t\t\t*) break ;;",
+    "\t\t\tesac",
+    "\t\tdone",
+    "\tfi",
+    "\tprintf '%s' \"\\$shellman_count\"",
+    ")",
     "${0:echo \"\\${${3:frequency}\\}\"}\n"
   ],
   "description": "frequency of a substring in a string"

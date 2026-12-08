@@ -1,5 +1,5 @@
 {
   "prefix": "git commit search",
   "body": "git log --all --grep='${1:searchCriteria}'\n",
-  "description": "search for a commit which contains searchCriteria."
+  "description": "search commit messages reachable from refs and HEAD using a basic regular expression; shell-escape embedded single quotes."
 }

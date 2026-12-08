@@ -1,5 +1,13 @@
 {
   "prefix": "process Name by ID",
-  "body": "${1:processName}=\\$(ps -p \"\\${${2:pid}\\}\" -o comm=)\n",
-  "description": "find process name by it's ID(s)"
+  "body": [
+    "if ${1:processName}=\\$(ps -p \"\\${${2:pid}\\}\" -o comm=); then",
+    "\t:",
+    "else",
+    "\tshellman_ps_status=$?",
+    "\t${1}=",
+    "\t(exit \"$shellman_ps_status\")",
+    "fi\n"
+  ],
+  "description": "find process names by PID or PID list"
 }

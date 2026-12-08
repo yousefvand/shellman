@@ -4,8 +4,11 @@
     "system cpu count"
   ],
   "body": [
-    "${1:cores}=\\$(lscpu | grep 'CPU(s)' |awk '{print \\$2}' | head -n 1)",
-    "${2:echo \"\\${${1:cores}\\}\"}\n"
+    "if ${1:cores}=\\$(nproc --all); then",
+    "\t${2:echo \"\\${${1:cores}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "processor count (cores)"
 }

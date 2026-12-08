@@ -1,10 +1,26 @@
 {
   "prefix": "http download",
   "body": [
-    "curl --request ${1|GET,POST|} -sL \\",
-    "\t--user-agent '${2|Shellman,Your custom user agent|}' \\",
-    "\t--output ${3|'/path/to/file',\"${pathToFile}\"|} \\",
-    "\t--url ${4|'http://example.com/file.zip',\"${downloadUrl}\"|}\n"
+    "(",
+    "    download_path=${3|'/path/to/file',\"${pathToFile}\"|}",
+    "    case \"\\$download_path\" in",
+    "        ''|*/|.|..|*/.|*/..) printf '%s\\\\n' 'http download: expected a file path' >&2; exit 2 ;;",
+    "        /*) ;;",
+    "        *) download_path=./\\$download_path ;;",
+    "    esac",
+    "    if [ -d \"\\$download_path\" ]; then",
+    "        printf '%s\\\\n' 'http download: destination is a directory' >&2; exit 2",
+    "    fi",
+    "    download_tmp=\\$(mktemp \"\\$download_path.tmp.XXXXXXXX\") || exit \"\\$?\"",
+    "    trap 'rm -f -- \"\\$download_tmp\"' EXIT",
+    "    trap 'exit 1' HUP INT TERM",
+    "    curl -q --request ${1|GET,POST|} -sSL --fail --globoff \\",
+    "        --proto '=http,https' --proto-redir '=http,https' \\",
+    "        --user-agent '${2|Shellman,Your custom user agent|}' \\",
+    "        --output \"\\$download_tmp\" \\",
+    "        --url ${4|'http://example.com/file.zip',\"${downloadUrl}\"|} &&",
+    "        [ ! -d \"\\$download_path\" ] && mv -f -- \"\\$download_tmp\" \"\\$download_path\"",
+    ")\n"
   ],
   "description": "download from url and save to /path/to/file, using curl"
 }

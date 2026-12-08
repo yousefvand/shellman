@@ -1,8 +1,11 @@
 {
   "prefix": "system kernel name",
   "body": [
-    "${1:kernelName}=\\$(uname -s)",
-    "${2:echo \"\\${${1:kernelName}\\}\"}\n"
+    "if ${1:kernelName}=\\$(uname -s); then",
+    "\t${2:echo \"\\${${1:kernelName}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "OS kernel name (i.e. Linux)"
 }

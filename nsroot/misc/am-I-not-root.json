@@ -4,10 +4,16 @@
     "am I not sudo"
   ],
   "body": [
-    "if (( \\$(id -u) != 0 )); then",
+    "if (",
+    "\tshellman_uid=\\$(id -u) || exit 1",
+    "\tcase \"$shellman_uid\" in",
+    "\t\t''|*[!0123456789]*) exit 1 ;;",
+    "\t\t*[123456789]*) exit 0 ;;",
+    "\t\t*) exit 1 ;;",
+    "\tesac",
+    "); then",
     "\t${1:echo \"I'm not root\"}",
     "fi\n"
   ],
   "description": "check if script is not running as root (sudo)"
 }
-

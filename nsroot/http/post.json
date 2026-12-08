@@ -4,10 +4,10 @@
     "http PUT"
   ],
   "body": [
-    "curl --request ${1|POST,PUT|} -sL \\",
+    "curl -q --request ${1|POST,PUT|} -sS --no-location --fail --globoff --proto '=http,https' \\",
     "\t--user-agent '${2|Shellman,Your custom user agent|}' \\",
     "\t--url ${3|'http://example.com',\"${url}\"|} \\",
-    "\t--data ${4|'key=value',\"${key}\"=\"${value}\"|} \n"
+    "\t--data-raw ${4|'key=value',\"${key}=${value}\"|} \n"
   ],
   "description": "send data with http POST/PUT, using curl"
 }

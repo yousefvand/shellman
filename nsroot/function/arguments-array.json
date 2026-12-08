@@ -3,6 +3,11 @@
     "function arguments",
     "func args"
   ],
-  "body": "echo \"$@\"",
-  "description": "function all arguments array"
+  "body": [
+    "(",
+    "    IFS=' '",
+    "    printf '%s\\n' \"$*\"",
+    ")"
+  ],
+  "description": "print all function arguments joined by spaces (not an array)"
 }

@@ -4,8 +4,11 @@
     "system cpu type"
   ],
   "body": [
-    "${1:cpuType}=\\$(uname -p)",
-    "${2:echo \"\\${${1:cpuType}\\}\"}\n"
+    "if ${1:cpuType}=\\$(uname -p); then",
+    "\t${2:echo \"\\${${1:cpuType}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "OS processor type (i.e. x86_64)"
 }

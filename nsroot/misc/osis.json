@@ -1,5 +1,5 @@
 {
   "prefix": "os is",
-  "body": "OS=$(awk -F'=' '/^ID=/ { gsub(\"\\\"\",\"\",\\$2); print tolower(\\$2) }' /etc/*-release 2> /dev/null)\n",
+  "body": "OS=\\$(if [ -r /etc/os-release ]; then\n    awk -F= '/^ID=/ { v=\\$2; gsub(/^[\"\\047]|[\"\\047]\\$/, \"\", v); print tolower(v); exit }' /etc/os-release\nelif [ -r /usr/lib/os-release ]; then\n    awk -F= '/^ID=/ { v=\\$2; gsub(/^[\"\\047]|[\"\\047]\\$/, \"\", v); print tolower(v); exit }' /usr/lib/os-release\nfi)\n",
   "description": "The OS running on this machine"
 }

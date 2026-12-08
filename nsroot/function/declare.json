@@ -4,8 +4,8 @@
     "func"
   ],
   "body": [
-    "function ${1:name} () {",
-    "\t${2:echo \"\\$1\" # arguments are accessible through \\$1, \\$2,...}",
+    "${1:name}() {",
+    "\t${2:printf '%s\\\\n' \"\\${1-\\}\" # arguments are accessible through \\$1, \\$2,...}",
     "}\n"
   ],
   "description": "function"

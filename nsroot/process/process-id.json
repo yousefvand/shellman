@@ -1,8 +1,19 @@
 {
   "prefix": "process ID(s)",
   "body": [
-    "readarray -t ${1:processIDsArray} < <(pgrep ${2|processName, \"${processName}\"|})",
-    "${3:echo \"\\${${1}[@]\\}\"}\n"
+    "${1:processIDsArray}=()",
+    "shellman_pgrep_status=0",
+    "shellman_pgrep_output=\\$(pgrep -- ${2|\"processName\",\"$processName\"|}) || shellman_pgrep_status=$?",
+    "if [ \"$shellman_pgrep_status\" -le 1 ]; then",
+    "\tif [ \"$shellman_pgrep_status\" -eq 0 ] && [ -n \"$shellman_pgrep_output\" ]; then",
+    "\t\twhile IFS= read -r shellman_pgrep_pid; do",
+    "\t\t\t${1}+=(\"$shellman_pgrep_pid\")",
+    "\t\tdone <<< \"$shellman_pgrep_output\"",
+    "\tfi",
+    "\t${3:echo \"\\${${1}[@]\\}\"}",
+    "else",
+    "\t(exit \"$shellman_pgrep_status\")",
+    "fi\n"
   ],
   "description": "find process ID(s) aka PIDs"
 }

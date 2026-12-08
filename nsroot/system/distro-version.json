@@ -1,8 +1,11 @@
 {
   "prefix": "system distro version",
   "body": [
-    "${1:distroVersion}=\\$(lsb_release -r | awk '{print \\$2}')",
-    "${2:echo \"\\${${1:distroVersion}\\}\"}\n"
+    "if ${1:distroVersion}=\\$(lsb_release -rs); then",
+    "\t${2:echo \"\\${${1:distroVersion}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "OS Release (i.e. 20.04.2)"
 }

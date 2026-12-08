@@ -1,5 +1,5 @@
 {
   "prefix": "git changes revert",
   "body": "git checkout .\n",
-  "description": "revert tracked changes"
+  "description": "discard unstaged tracked changes under the current directory; preserve staged changes"
 }

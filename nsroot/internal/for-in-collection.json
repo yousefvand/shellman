@@ -1,8 +1,8 @@
 {
   "prefix": "for in collection",
   "body": [
-    "for ${1:item} in {${2:\"Hello World!\",a,bc,1372}}; do",
-    "\techo \"\\${${1:item}\\}\"",
+    "for ${1:item} in ${2:\"Hello World!\" a bc 1372}; do",
+    "\tprintf \"%s\\n\" \"\\${${1:item}\\}\"",
     "done\n"
   ],
   "description": "for loop in collection"

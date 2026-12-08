@@ -1,6 +1,6 @@
 # MIT License
 
-Copyright (c) 2018 Remisa Yousefvand <remisa.yousefvand@gmail.com>
+Copyright (c) 2018-2026 Remisa Yousefvand <remisa.yousefvand@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

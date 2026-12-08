@@ -1,5 +1,5 @@
 {
   "prefix": "string length",
-  "body": "${1:length}=\\${#${2:string}}\n",
+  "body": "${1:length}=\\$(printf '%s' \"\\${${2:string}\\}\" | wc -m)\n",
   "description": "length of string in characters"
 }

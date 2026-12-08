@@ -1,9 +1,12 @@
 {
   "prefix": "fx math factorial",
   "body": [
-    "# Usage: factorial n",
-    "readarray -t result < <(factorial ${1:n})",
-    "echo \"\\${result[@]\\}\"\n"
+    "# Usage: factorial n (one integer from 0 to 20)",
+    "if result=(\"\\$(factorial \"${1:n}\")\"); then",
+    "\tprintf '%s\\n' \"\\${result[@]\\}\"",
+    "else",
+    "\t(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "calculate n!"
 }

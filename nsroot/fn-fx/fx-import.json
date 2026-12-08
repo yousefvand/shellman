@@ -1,8 +1,8 @@
 {
   "prefix": "fx import",
   "body": [
-    "# Usage: import \"filename\"",
+    "# Usage: import \"libname\" (loads ./lib/libname.sh from the current working directory by default; source only trusted scripts)",
     "import \"${1:libname}\"\n"
   ],
-  "description": "import functions from other shellscript files located in a directory (default: lib) relative to current file"
+  "description": "source trusted shell scripts from a directory (default: lib) relative to the current working directory"
 }

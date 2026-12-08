@@ -3,12 +3,12 @@
   "body": [
     "# Usage: import \"mylib\"",
     "function import() {",
-    "\tlocal file=\"./${1:lib}/\\${1\\}.sh\"",
-    "\tif [ -f \"\\${file\\}\" ]; then",
+    "\tlocal file=\"./${1:lib}/\\${1-}.sh\"",
+    "\tif [ -n \"\\${1-}\" ] && [ -f \"\\${file\\}\" ]; then",
     "\t\tsource \"\\${file\\}\"",
     "\telse",
-    "\t\techo \"Error: Cannot find library at: \\${file\\}\"",
-    "\t\texit 1",
+    "\t\tprintf \"Error: Cannot find library at: %s\\n\" \"\\${file\\}\"",
+    "\t\treturn 1",
     "\tfi",
     "}\n"
   ],

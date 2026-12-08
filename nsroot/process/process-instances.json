@@ -1,5 +1,15 @@
 {
   "prefix": "process instances",
-  "body": "${1:processInstances}=\\$(pgrep -l \"\\${${2:processName}\\}\")\n",
+  "body": [
+    "if ${1:processInstances}=\\$(pgrep -l -- \"\\${${2:processName}\\}\"); then",
+    "\t:",
+    "else",
+    "\tshellman_pgrep_status=$?",
+    "\t${1}=",
+    "\tif [ \"$shellman_pgrep_status\" -ne 1 ]; then",
+    "\t\t(exit \"$shellman_pgrep_status\")",
+    "\tfi",
+    "fi\n"
+  ],
   "description": "list processes"
 }

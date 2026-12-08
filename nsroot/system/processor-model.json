@@ -4,8 +4,14 @@
     "system cpu model"
   ],
   "body": [
-    "${1:cpuModel}=\\$(lscpu | grep 'Model name' |cut -d ' ' -f 3- | sed -e 's/^[[:space:]]*//')",
-    "${2:echo \"\\${${1:cpuModel}\\}\"}\n"
+    "if ${1:cpuModel}=\\$(",
+    "    shellman_cpu_info=\\$(LC_ALL=C lscpu) || exit \\$?",
+    "    printf '%s\\n' \"\\$shellman_cpu_info\" | awk '/^Model name:[[:space:]]*/ { sub(/^Model name:[[:space:]]*/, \"\"); if (length(\\$0)) { print; found=1; exit } } END { if (!found) exit 1 }'",
+    "); then",
+    "    ${2:echo \"\\${${1:cpuModel}\\}\"}",
+    "else",
+    "    ${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "processor model name (i.e. Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz)"
 }

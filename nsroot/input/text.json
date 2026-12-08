@@ -4,8 +4,16 @@
     "ask question"
   ],
   "body": [
-    "read -rep \"${1:Question here? }\" -i \"${2:Default answer}\" answer",
-    "${3:echo \"\\${answer\\}\"}\n"
+    "question=\"${1:Question here? }\"",
+    "default_answer=\"${2:Default answer}\"",
+    "printf \"%s [%s] \" \"$question\" \"$default_answer\" >&2",
+    "if IFS= read -r answer; then",
+    "  answer=${answer:-$default_answer}",
+    "  ${3:printf \"%s\\n\" \"\\${answer\\}\"}",
+    "else",
+    "  printf \"%s\\n\" \"Text input failed\" >&2",
+    "  false",
+    "fi\n"
   ],
   "description": "get text as input from user"
 }

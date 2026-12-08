@@ -1,5 +1,11 @@
 # Change Log
 
+## 7.0.0
+
+- Reviewed all 273 snippets and corrected documented behavior, operand handling, and command failure propagation.
+- Added regression coverage for audited fixes.
+- Full strict validation and VS Code integration remain release prerequisites.
+
 ## 6.0.0
 
 - some improvements.

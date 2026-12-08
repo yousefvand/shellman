@@ -1,8 +1,11 @@
 {
   "prefix": "time now UTC",
   "body": [
-    "${1:timeNowUTC}=\\$(date -u +%R)",
-    "${2:echo \"\\${${1}\\}}\"\n"
+    "if ${1:timeNowUTC}=\\$(date -u +%R); then",
+    "\t${2:echo \"\\${${1}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "current UTC time"
 }

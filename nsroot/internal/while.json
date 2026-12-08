@@ -1,8 +1,8 @@
 {
   "prefix": "loop while",
   "body": [
-    "while [ ${1:condition} ]; do",
-    "\t${2:# body}",
+    "while [ ${1:-n \"\"} ]; do",
+    "\t${2:: # body}",
     "done\n"
   ],
   "description": "while loop"

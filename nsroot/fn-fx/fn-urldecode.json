@@ -1,9 +1,29 @@
 {
-  "prefix": ["fn urldecode"],
+  "prefix": [
+    "fn urldecode"
+  ],
   "body": [
-    "function urldecode() {",
-    ": \"${*\/\/+\/ }\"; echo -e \"${_\/\/%\/\\\\x}\";",
-    "}\n"
+    "function urldecode() (",
+    "\tlocal LC_ALL=C",
+    "\tlocal text=\"\\$*\" decoded='' ch hex i",
+    "\tfor ((i=0; i<\\${#text\\}; i++)); do",
+    "\t\tch=\\${text:i:1\\}",
+    "\t\tcase \\$ch in",
+    "\t\t\t+) decoded+=' ' ;;",
+    "\t\t\t\\\\\\\\) decoded+=\"\\\\\\\\\\\\\\\\\" ;;",
+    "\t\t\t%)",
+    "\t\t\t\thex=\\${text:i+1:2\\}",
+    "\t\t\t\tif [[ \\$hex != [0123456789abcdefABCDEF][0123456789abcdefABCDEF] ]]; then",
+    "\t\t\t\t\tprintf 'urldecode: invalid percent escape\\\\n' >&2",
+    "\t\t\t\t\treturn 2",
+    "\t\t\t\tfi",
+    "\t\t\t\tdecoded+=\"\\\\\\\\x\\$hex\"",
+    "\t\t\t\ti=\\$((i+2)) ;;",
+    "\t\t\t*) decoded+=\\$ch ;;",
+    "\t\tesac",
+    "\tdone",
+    "\tprintf '%b\\\\n' \"\\$decoded\"",
+    ")"
   ],
   "description": "decodes encoded URL"
 }

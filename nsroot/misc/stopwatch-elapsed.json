@@ -1,10 +1,10 @@
 {
   "prefix": "stopwatch elapsed",
   "body": [
-    "stopwatchElapsedTotalSeconds=$((stopwatchEndTime - stopwatchStartTime))",
-    "stopwatchElapsedMinutes=$((stopwatchElapsedTotalSeconds / 60))",
-    "stopwatchElapsedSeconds=$((stopwatchElapsedTotalSeconds % 60))",
-    "${1:echo \"elapsed \\${stopwatchElapsedMinutes\\} minutes and \\${stopwatchElapsedSeconds\\} seconds}.\"\n"
+    "stopwatchElapsedTotalSeconds=\\$((stopwatchEndTime - stopwatchStartTime))",
+    "stopwatchElapsedMinutes=\\$((stopwatchElapsedTotalSeconds / 60))",
+    "stopwatchElapsedSeconds=\\$((stopwatchElapsedTotalSeconds % 60))",
+    "${1:echo \"elapsed \\${stopwatchElapsedMinutes\\} minutes and \\${stopwatchElapsedSeconds\\} seconds.\"}\n"
   ],
   "description": "elapsed time"
 }

@@ -4,7 +4,7 @@
     "http DELETE"
   ],
   "body": [
-    "curl --request ${1|GET,DELETE|} -sL \\",
+    "curl -q --request ${1|GET,DELETE|} -sSL --fail --globoff --proto '=http,https' --proto-redir '=http,https' \\",
     "\t--user-agent '${2|Shellman,Your custom user agent|}' \\",
     "\t--url ${3|'http://example.com',\"${url}\"|}\n"
   ],

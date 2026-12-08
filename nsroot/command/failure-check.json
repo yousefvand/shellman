@@ -4,11 +4,17 @@
     "cmd failure check"
   ],
   "body": [
-    "if ! ${1:command} >/dev/null 2>&1; then",
-    "\techo \"failed\"",
+    "if {",
+    "\t${1:command}",
+    "} >/dev/null 2>&1; then",
+    "\tprintf '%s\\n' 'succeed'",
     "else",
-    "\techo \"succeed\"",
+    "\t(",
+    "\t\tset -- \"\\$?\"",
+    "\t\tprintf '%s\\n' 'failed' || exit",
+    "\t\texit \"\\$1\"",
+    "\t)",
     "fi\n"
   ],
-  "description": "check if last command failed"
+  "description": "run a command quietly, report success or failure, and preserve its exit status"
 }

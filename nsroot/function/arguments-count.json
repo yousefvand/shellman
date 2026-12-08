@@ -3,6 +3,6 @@
     "function arguments count",
     "func args count"
   ],
-  "body": "echo $#",
+  "body": "printf '%s\\n' \"$#\"",
   "description": "number of function arguments"
 }

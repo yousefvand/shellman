@@ -1,8 +1,11 @@
 {
   "prefix": "system distro codename",
   "body": [
-    "${1:distroCodeName}=\\$(lsb_release -c | awk '{print \\$2}')",
-    "${2:echo \"\\${${1:distroCodeName}\\}\"}\n"
+    "if ${1:distroCodeName}=\\$(lsb_release -cs); then",
+    "\t${2:echo \"\\${${1:distroCodeName}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
-  "description": "OS codename (i.e. Focal Fossa)"
+  "description": "distribution codename (e.g. focal)"
 }

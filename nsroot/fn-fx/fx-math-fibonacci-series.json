@@ -1,9 +1,12 @@
 {
   "prefix": "fx math fibonacci series",
   "body": [
-    "# Usage: fibonacciSeries n",
-    "readarray -t ${1:result} < <(fibonacciSeries ${2:n})",
-    "echo \"\\${${1}[@]}\"\n"
+    "# Usage: fibonacciSeries n (one integer from 0 to 93; result contains one line)",
+    "if ${1:result}=(\"\\$(fibonacciSeries \"${2:n}\")\"); then",
+    "\tprintf '%s\\n' \"\\${${1}[@]\\}\"",
+    "else",
+    "\t(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "array of fibonacci series"
 }

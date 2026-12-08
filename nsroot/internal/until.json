@@ -1,8 +1,8 @@
 {
   "prefix": "loop until",
   "body": [
-    "until [ ${1:condition} ]; do",
-    "\t${2:# body}",
+    "until [ ${1:-z \"\"} ]; do",
+    "\t${2:: # body}",
     "done\n"
   ],
   "description": "until loop"

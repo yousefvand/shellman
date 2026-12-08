@@ -1,5 +1,16 @@
 {
   "prefix": "string replace once",
-  "body": "${1:result}=\"${${2:string}/\\$${3:old}/\\$${4:new}}\"\n",
+  "body": [
+    "if [ -n \"\\$${3:old}\" ]; then",
+    "\tcase \"\\$${2:string}\" in",
+    "\t\t*\"\\$${3:old}\"*)",
+    "\t\t\t${1:result}=\"\\${${2:string}%%\"\\$${3:old}\"*\\}\\$${4:new}\\${${2:string}#*\"\\$${3:old}\"\\}\"",
+    "\t\t\t;;",
+    "\t\t*) ${1:result}=\"\\$${2:string}\" ;;",
+    "\tesac",
+    "else",
+    "\t${1:result}=\"\\$${2:string}\"",
+    "fi\n"
+  ],
   "description": "find first occurrence of a substring and replace it"
 }

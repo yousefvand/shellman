@@ -1,9 +1,10 @@
 // Convert Shellscript function into JSON array
 const fs = require("fs");
+const path = require("path");
 
 // Constants
-inputFile = "./test.sh";
-outputFile = "./test.json";
+inputFile = path.join(__dirname, "test.sh");
+outputFile = path.join(__dirname, "test.json");
 
 const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);
 

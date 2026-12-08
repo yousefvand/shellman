@@ -1,9 +1,12 @@
 {
   "prefix": "fx time format seconds",
   "body": [
-    "# Usage: formatSeconds 70 -> 1m 10s",
-    "readarray -t ${1:result} < <(formatSeconds ${2:seconds})",
-    "echo \"${${1}[@]}\"\n"
+    "# Usage: formatSeconds 70 -> 1m 10s (one nonnegative integer)",
+    "if ${1:result}=(\"\\$(formatSeconds \"${2:seconds}\")\"); then",
+    "\tprintf '%s\\n' \"\\${${1}[@]\\}\"",
+    "else",
+    "\t(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "call formatSeconds function"
 }

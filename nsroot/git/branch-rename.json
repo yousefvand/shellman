@@ -1,5 +1,5 @@
 {
   "prefix": "git branch rename",
-  "body": "git branch -m ${1:newName}\n",
+  "body": "git branch -m -- \"${1:newName}\"\n",
   "description": "rename current branch."
 }

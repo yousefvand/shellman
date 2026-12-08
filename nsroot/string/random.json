@@ -1,5 +1,31 @@
 {
   "prefix": "string random",
-  "body": "${1:randomString}=$(tr -dc ${2:A-Za-z0-9} </dev/urandom | head -c ${3:8} ; echo '')\n",
+  "body": [
+    "${1:randomString}=\\$(",
+    "\texport LC_ALL=C",
+    "\tshellman_alphabet=\"${2:A-Za-z0-9}\"",
+    "\tshellman_length=\"${3:8}\"",
+    "\tcase \"\\$shellman_length\" in",
+    "\t\t''|*[!0-9]*) exit 2 ;;",
+    "\tesac",
+    "\t[ \"\\$shellman_length\" -ge 0 ] || exit 2",
+    "\t[ \"\\$shellman_length\" -ne 0 ] || exit 0",
+    "\tshellman_available=\\$(awk 'BEGIN { for (i=1; i<256; i++) if (i!=10) printf \"%c\", i }' | tr -dc -- \"\\$shellman_alphabet\") || exit 1",
+    "\t[ -n \"\\$shellman_available\" ] || exit 2",
+    "\tshellman_random=",
+    "\tshellman_empty=0",
+    "\twhile [ \"\\${#shellman_random\\}\" -lt \"\\$shellman_length\" ]; do",
+    "\t\tshellman_chunk=\\$(head -c 4096 /dev/urandom | tr -dc -- \"\\$shellman_alphabet\" | tr -d '\\\\000\\\\012') || exit 1",
+    "\t\tif [ -z \"\\$shellman_chunk\" ]; then",
+    "\t\t\tshellman_empty=\\$((shellman_empty + 1))",
+    "\t\t\t[ \"\\$shellman_empty\" -lt 8 ] || exit 1",
+    "\t\telse",
+    "\t\t\tshellman_empty=0",
+    "\t\t\tshellman_random=\"\\$shellman_random\\$shellman_chunk\"",
+    "\t\tfi",
+    "\tdone",
+    "\tprintf '%s\\\\n' \"\\$shellman_random\" | cut -b \"1-\\$shellman_length\"",
+    ")\n"
+  ],
   "description": "random string from provided characters with desired length (default: 8)"
 }

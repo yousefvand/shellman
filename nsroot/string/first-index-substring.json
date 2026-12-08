@@ -1,17 +1,19 @@
 {
   "prefix": "string indexOf",
   "body": [
-    "string=\"${1:hello world}\"",
-    "substring=\"${2:world}\"",
-
-    "prefix=${string%%\"\\$substring\"*}",
-    "index=${#prefix}",
-
-    "if [[ index -eq ${#string} ]]; then",
-    "\techo -1",
-    "else",
-    "\techo \"\\$index\"",
-    "fi"
+    "(",
+    "set -- \"${1:hello world}\" \"${2:world}\"",
+    "string=\\$1",
+    "substring=\\$2",
+    "case \"\\$string\" in",
+    "\t*\"\\$substring\"*)",
+    "\t\tprefix=\\${string%%\"\\$substring\"*\\}",
+    "\t\tindex=\\$(printf '%s' \"\\$prefix\" | wc -m)",
+    "\t\tprintf '%s\\n' \"\\$index\"",
+    "\t\t;;",
+    "\t*) printf '%s\\n' -1 ;;",
+    "esac",
+    ")"
   ],
   "description": "first index of substring in a string"
 }

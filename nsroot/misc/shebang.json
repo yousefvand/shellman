@@ -5,5 +5,5 @@
     "first line"
   ],
   "body": "#!/usr/bin/env ${1|bash,node,perl,php,python,python3,ruby|}\n\n",
-  "description": "shell shebang"
+  "description": "insert an env-based shebang for the selected interpreter"
 }

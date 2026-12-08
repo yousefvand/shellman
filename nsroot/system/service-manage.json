@@ -3,6 +3,18 @@
     "system service manage",
     "system systemd manage"
   ],
-  "body": "sudo systemctl ${1|enable,enable --now,disable,disable --now,start,stop,reload,restart,status,daemon-reload|} ${2|'serviceName',\"${serviceName}\"|} # use '--user' for user services\n",
+  "body": [
+    "# For user services, replace 'sudo systemctl' with 'systemctl --user'.",
+    "(",
+    "\tshellman_service_action='${1|enable,enable --now,disable,disable --now,start,stop,reload,restart,status,daemon-reload|}'",
+    "\tcase \"$shellman_service_action\" in",
+    "\t\t'enable --now') sudo systemctl --now -- enable ${2|'serviceName',\"${serviceName}\"|} ;;",
+    "\t\t'disable --now') sudo systemctl --now -- disable ${2} ;;",
+    "\t\tdaemon-reload) sudo systemctl daemon-reload ;;",
+    "\t\tenable|disable|start|stop|reload|restart|status) sudo systemctl -- \"$shellman_service_action\" ${2} ;;",
+    "\t\t*) printf '%s\\n' 'Invalid service operation' >&2; exit 2 ;;",
+    "\tesac",
+    ")\n"
+  ],
   "description": "manage service operations"
-}      
+}

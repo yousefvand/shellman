@@ -8,5 +8,11 @@ _config.yml
 .gitignore
 build*
 Dockerfile
-publish*
-test*
+.git/**
+go.mod
+go.sum
+report.md
+*.vsix
+package-lock.json
+__pycache__/**
+scripts/**

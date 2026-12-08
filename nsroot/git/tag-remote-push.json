@@ -1,5 +1,5 @@
 {
   "prefix": "git tag remote push",
-  "body": "git push origin ${1:tagName}\n",
+  "body": "tagRef=\"refs/tags/${1:tagName}\"\ngit check-ref-format \"$tagRef\" && git push origin \"$tagRef:$tagRef\"\n",
   "description": "push tag to remote"
 }

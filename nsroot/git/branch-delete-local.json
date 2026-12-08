@@ -1,5 +1,5 @@
 {
   "prefix": "git branch delete local",
-  "body": "git branch --delete ${1:localBranch}\n",
+  "body": "git branch --delete -- \"${1:localBranch}\"\n",
   "description": "delete local branch."
 }

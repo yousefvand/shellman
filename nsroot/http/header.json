@@ -1,9 +1,9 @@
 {
   "prefix": "http header",
   "body": [
-    "curl --request ${1|GET,POST,DELETE,PUT|} -sL \\",
+    "curl -q --request ${1|GET,POST,DELETE,PUT|} -sS --no-location --fail --globoff --proto '=http,https' \\",
     "\t--user-agent '${2|Shellman,Your custom user agent|}' \\",
-    "\t--header ${3|'key: value',\"${key}\": \"${value}\"|} \\",
+    "\t--header ${3|'key: value',\"${key}: ${value}\"|} \\",
     "\t--url ${4|'http://example.com',\"${url}\"|}\n"
   ],
   "description": "send http request with custom header, using curl"

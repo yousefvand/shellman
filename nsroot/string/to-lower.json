@@ -1,5 +1,5 @@
 {
   "prefix": "string toLower",
-  "body": "${1:toLower}=\\$(echo -e \"\\${${2:string}}\" | tr '[:upper:]' '[:lower:]')\n",
+  "body": "${1:toLower}=\\$(printf '%s\\n' \"\\${${2:string}}\" | tr '[:upper:]' '[:lower:]')\n",
   "description": "convert string to lowercase"
 }

@@ -4,3 +4,9 @@ bin/
 *.vsix
 build
 build.exe
+
+# Local development artifacts
+__pycache__/
+*.pyc
+scripts/legacy/test.json
+scripts/legacy/b.tar.xz

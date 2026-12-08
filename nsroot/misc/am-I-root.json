@@ -4,10 +4,15 @@
     "am I sudo"
   ],
   "body": [
-    "if (( $(id -u) == 0 )); then",
+    "if (",
+    "\tshellman_uid=\\$(id -u) || exit 1",
+    "\tcase \"$shellman_uid\" in",
+    "\t\t''|*[!0]*) exit 1 ;;",
+    "\t\t*) exit 0 ;;",
+    "\tesac",
+    "); then",
     "\t${1:echo \"I'm root\"}",
     "fi\n"
   ],
   "description": "check if script is running as root (sudo)"
 }
-

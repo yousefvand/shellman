@@ -62,8 +62,6 @@
 
   - [command , cmd , command substitution , cmd substitution](#command-,-cmd-,-command-substitution-,-cmd-substitution)
 
-  - [command substitution](#command-substitution)
-
   - [command success check , cmd success check](#command-success-check-,-cmd-success-check)
 
 ### cryptography
@@ -83,8 +81,6 @@
   - [date now dayOfWeek](#date-now-dayOfWeek)
 
   - [date now dayOfYear](#date-now-dayOfYear)
-
-  - [date now short](#date-now-short)
 
   - [date now monthName](#date-now-monthName)
 
@@ -203,8 +199,6 @@
   - [fn urlencode](#fn-urlencode)
 
   - [fn version compare , fn semver compare](#fn-version-compare-,-fn-semver-compare)
-
-  - [fx animation animate](#fx-animation-animate)
 
   - [fx animation animate](#fx-animation-animate)
 
@@ -592,10 +586,6 @@
 
   - [time now local](#time-now-local)
 
-  - [time now local](#time-now-local)
-
-  - [time now UTC](#time-now-UTC)
-
   - [time now UTC](#time-now-UTC)
 
 ### variable
@@ -672,7 +662,7 @@ length of an array[&uarr;](#array)
 
 ## array print , echo array
 
-iterate array elements[&uarr;](#array)
+print array elements joined by spaces[&uarr;](#array)
 
 ## array push , array add
 
@@ -684,7 +674,7 @@ n elements of an array from specified index (zero based)[&uarr;](#array)
 
 ## array replace
 
-find and replace elements in array using regex[&uarr;](#array)
+replace all matches of a Bash glob pattern within each array element[&uarr;](#array)
 
 ## array reverse
 
@@ -696,7 +686,7 @@ set array element at specified index[&uarr;](#array)
 
 ## command failure check , cmd failure check
 
-check if last command failed[&uarr;](#command)
+run a command quietly, report success or failure, and preserve its exit status[&uarr;](#command)
 
 ## hide command error , don't show command error
 
@@ -708,7 +698,7 @@ check if command exists[&uarr;](#command)
 
 ## command nice , cmd nice
 
-run command with desired privilege. n: -20 (highest priority) to 19 (lowest priority)[&uarr;](#command)
+run a command with sudo and a selected niceness from -20 (highest priority) to 19 (lowest priority)[&uarr;](#command)
 
 ## command renice , cmd renice
 
@@ -718,25 +708,21 @@ change running process priority. n: -20 (highest priority) to 19 (lowest priorit
 
 run command (command substitution)[&uarr;](#command)
 
-## command substitution
-
-run command (command substitution)[&uarr;](#command)
-
 ## command success check , cmd success check
 
-check if last command succeed[&uarr;](#command)
+run a command quietly, report success or failure, and preserve its exit status[&uarr;](#command)
 
 ## crypto base64 decode
 
-decode variable from base64[&uarr;](#cryptography)
+decode Base64 text into a shell variable; trailing newlines are removed, NUL bytes cannot be preserved[&uarr;](#cryptography)
 
 ## crypto base64 encode
 
-encode variable to base64[&uarr;](#cryptography)
+encode shell text as Base64; output wrapping depends on the utility[&uarr;](#cryptography)
 
 ## crypto hash
 
-compute hash of variable (md5, sha, sha1, sha224, sha256, sha384, sha512)[&uarr;](#cryptography)
+compute a text hash (MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512)[&uarr;](#cryptography)
 
 ## date now short
 
@@ -753,10 +739,6 @@ current day of week name (A: full, a: abbreviated)[&uarr;](#date)
 ## date now dayOfYear
 
 current day of year (1..366)[&uarr;](#date)
-
-## date now short
-
-yyyy/mm/dd[&uarr;](#date)
 
 ## date now monthName
 
@@ -784,7 +766,7 @@ register a function (handler) to run on script exit[&uarr;](#event)
 
 ## iterate directories
 
-write to a file[&uarr;](#filesystem)
+iterate immediate non-hidden directories, excluding symbolic links[&uarr;](#filesystem)
 
 ## directory create nested
 
@@ -824,7 +806,7 @@ write to a file[&uarr;](#filesystem)
 
 ## iterate files
 
-write to a file[&uarr;](#filesystem)
+iterate matching directory entries (including directories and symbolic links) in the current directory[&uarr;](#filesystem)
 
 ## find file , find directory
 
@@ -884,11 +866,11 @@ if numbers are equal[&uarr;](#float)
 
 ## if float >= , if double >=
 
-if num1 is greater to num2[&uarr;](#float)
+check if num1 is greater than or equal to num2[&uarr;](#float)
 
 ## if float > , if double >
 
-if num2 is greater than num2[&uarr;](#float)
+if num1 is greater than num2[&uarr;](#float)
 
 ## if float <= , if double <=
 
@@ -928,7 +910,7 @@ provides a list of choices to user and returns the index of selected choice[&uar
 
 ## fn checkbox , fn input multichoice
 
-provides a list of choices to user and returns the index of selected choices[&uarr;](#fn-fx)
+display semicolon-separated options and store selected zero-based indices in a result array[&uarr;](#fn-fx)
 
 ## fn math average
 
@@ -960,7 +942,7 @@ progress bar function[&uarr;](#fn-fx)
 
 ## fn scan local
 
-scan localhost's port range (tcp/udp)[&uarr;](#fn-fx)
+probe a host port range via TCP or UDP; UDP write success does not prove a port is open[&uarr;](#fn-fx)
 
 ## fn time format seconds
 
@@ -976,11 +958,7 @@ encodes URL[&uarr;](#fn-fx)
 
 ## fn version compare , fn semver compare
 
-function: compares two semvers and returns >, < or =[&uarr;](#fn-fx)
-
-## fx animation animate
-
-call animate function to start animation[&uarr;](#fn-fx)
+compare dotted numeric versions using SemVer-style precedence; print >, < or = (not strict SemVer validation)[&uarr;](#fn-fx)
 
 ## fx animation animate
 
@@ -1000,7 +978,7 @@ call bannerSimple function[&uarr;](#fn-fx)
 
 ## fx import
 
-import functions from other shellscript files located in a directory (default: lib) relative to current file[&uarr;](#fn-fx)
+source trusted shell scripts from a directory (default: lib) relative to the current working directory[&uarr;](#fn-fx)
 
 ## fx options , fx input choice
 
@@ -1080,7 +1058,7 @@ upload specified file to ftp server[&uarr;](#ftp)
 
 ## function arguments , func args
 
-function all arguments array[&uarr;](#function)
+print all function arguments joined by spaces (not an array)[&uarr;](#function)
 
 ## function arguments count , func args count
 
@@ -1112,7 +1090,7 @@ delete remote branch.[&uarr;](#git)
 
 ## git branch list
 
-list all branches.[&uarr;](#git)
+list local branches (not remote-tracking branches).[&uarr;](#git)
 
 ## git branch push
 
@@ -1124,7 +1102,7 @@ rename current branch.[&uarr;](#git)
 
 ## git changes revert
 
-revert tracked changes[&uarr;](#git)
+discard unstaged tracked changes under the current directory; preserve staged changes[&uarr;](#git)
 
 ## git clone branch https
 
@@ -1144,15 +1122,15 @@ clone remote repository to local machine over SSH.[&uarr;](#git)
 
 ## git commit list notPushed
 
-list non pushed commits.[&uarr;](#git)
+list commits reachable from HEAD but not the locally recorded upstream; fetch separately for current remote data.[&uarr;](#git)
 
 ## git commit search
 
-search for a commit which contains searchCriteria.[&uarr;](#git)
+search commit messages reachable from refs and HEAD using a basic regular expression; shell-escape embedded single quotes.[&uarr;](#git)
 
 ## git commit undo
 
-undo last N commits (soft: preserve local changes, hard: delete local changes[&uarr;](#git)
+reset HEAD to its Nth first-parent ancestor (soft: keep index and working tree; hard: discard tracked changes and possibly obstructing untracked paths).[&uarr;](#git)
 
 ## git commit
 
@@ -1172,7 +1150,7 @@ apply a patch from file[&uarr;](#git)
 
 ## git patch create
 
-create a patch from changes[&uarr;](#git)
+write unstaged tracked changes to a patch file (excludes staged and untracked changes; overwrites destination)[&uarr;](#git)
 
 ## git remote list
 
@@ -1196,7 +1174,7 @@ change remote url using SSH[&uarr;](#git)
 
 ## git tag commit , git commit tag
 
-tag a commit[&uarr;](#git)
+create an annotated tag on HEAD with a message[&uarr;](#git)
 
 ## git tag list
 
@@ -1316,7 +1294,7 @@ while loop[&uarr;](#internal)
 
 ## ip local IPs
 
-array of local IPs[&uarr;](#ip)
+array of local IPs (output name shellman_ip_addresses is reserved)[&uarr;](#ip)
 
 ## ip info
 
@@ -1344,7 +1322,7 @@ math Omega constant[&uarr;](#math)
 
 ## math const ϕ
 
-math golden ration constant[&uarr;](#math)
+math golden ratio constant[&uarr;](#math)
 
 ## math const π
 
@@ -1380,11 +1358,11 @@ subtract int2 from int1 and assign the result to int1[&uarr;](#math)
 
 ## math %=
 
-divide int1 by int2 and assign the reminder to int1[&uarr;](#math)
+divide int1 by int2 and assign the remainder to int1[&uarr;](#math)
 
 ## math %
 
-reminder of dividing int1 by int2 (modulus)[&uarr;](#math)
+remainder of dividing int1 by int2 (modulus)[&uarr;](#math)
 
 ## math *=
 
@@ -1452,11 +1430,11 @@ The OS running on this machine[&uarr;](#misc)
 
 ## region , section
 
-comment out a special region (i.e. variable declarations)[&uarr;](#misc)
+mark a named code section with comment delimiters without disabling its contents[&uarr;](#misc)
 
 ## shebang , bash , first line
 
-shell shebang[&uarr;](#misc)
+insert an env-based shebang for the selected interpreter[&uarr;](#misc)
 
 ## sleep
 
@@ -1520,7 +1498,7 @@ write in bold[&uarr;](#output)
 
 ## format dim
 
-write in dim[&uarr;](#output)
+write text with reduced terminal intensity[&uarr;](#output)
 
 ## format italic
 
@@ -1540,7 +1518,7 @@ list processes[&uarr;](#process)
 
 ## process kill
 
-kill process by name[&uarr;](#process)
+send SIGKILL via sudo to every PID matching the process-name pattern[&uarr;](#process)
 
 ## process list all
 
@@ -1548,7 +1526,7 @@ list processes[&uarr;](#process)
 
 ## process Name by ID
 
-find process name by it's ID(s)[&uarr;](#process)
+find process names by PID or PID list[&uarr;](#process)
 
 ## string concat , string + string
 
@@ -1596,7 +1574,7 @@ find first occurrence of a substring and replace it[&uarr;](#string)
 
 ## string replace
 
-find all occurrences of a substrings and replace them[&uarr;](#string)
+replace matches of a sed regular expression (globally per line)[&uarr;](#string)
 
 ## string reverse
 
@@ -1624,19 +1602,19 @@ remove all white space(s)[&uarr;](#string)
 
 ## string trim left
 
-remove leading white space(s)[&uarr;](#string)
+remove leading whitespace on each line; strip trailing newlines[&uarr;](#string)
 
 ## string trim right
 
-remove trailing white space(s)[&uarr;](#string)
+remove trailing whitespace on each line; strip trailing newlines[&uarr;](#string)
 
 ## string trim
 
-remove leading and trailing white space(s)[&uarr;](#string)
+remove leading and trailing whitespace on each line; strip trailing newlines[&uarr;](#string)
 
 ## system distro codename
 
-OS codename (i.e. Focal Fossa)[&uarr;](#system)
+distribution codename (e.g. focal)[&uarr;](#system)
 
 ## system distro name
 
@@ -1694,14 +1672,6 @@ seconds since epoch (1970-01-01 00:00:00)[&uarr;](#time)
 
 current local time (R: 24hrs, r: 12hrs)[&uarr;](#time)
 
-## time now local
-
-current local time (R: 24hrs, r: 12hrs)[&uarr;](#time)
-
-## time now UTC
-
-current UTC time[&uarr;](#time)
-
 ## time now UTC
 
 current UTC time[&uarr;](#time)
@@ -1712,7 +1682,7 @@ assign a value or another variable to a new variable[&uarr;](#variable)
 
 ## variable default value , assign if empty
 
-assign default value to variable if variable is empty otherwise assign null[&uarr;](#variable)
+assign a default value if the variable is unset or empty; preserve a nonempty value[&uarr;](#variable)
 
 ## var , variable read , variable expand
 

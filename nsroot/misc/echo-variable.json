@@ -3,6 +3,6 @@
     "echo variable",
     "print variable"
   ],
-  "body": "echo \"\\${${1|result,variable|}\\}\"\n",
+  "body": "printf '%s\\n' \"\\${${1|result,variable|}\\}\"\n",
   "description": "print text, variable or both"
 }

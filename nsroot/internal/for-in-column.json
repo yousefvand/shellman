@@ -1,10 +1,19 @@
 {
   "prefix": "for in column",
   "body": [
-    "for ${1:col} in \\$(${2:docker images} | awk '{ print ${3:\\$1\":\"\\$2} }'); do",
-    "\t${4:echo \"\\${${1:col}\\}\" | cut -d ':' -f 1}",
-    "\t${5:echo \"\\${${1:col}\\}\" | cut -d ':' -f 2}",
-    "done\n"
+    "if shellman_column_input=\\$( ( ${2:docker images} ) && printf '.' ) &&",
+    "\tshellman_column_rows=\\$(printf '%s' \"\\${shellman_column_input%.}\" | awk '{ print ${3:\\$1\":\"\\$2} }'); then",
+    "\tif [ -n \"\\$shellman_column_rows\" ]; then",
+    "\t\twhile IFS= read -r ${1:col} <&3; do",
+    "\t\t\t${4:printf '%s\\n' \"\\${${1:col}\\}\" | cut -d ':' -f 1}",
+    "\t\t\t${5:printf '%s\\n' \"\\${${1:col}\\}\" | cut -d ':' -f 2}",
+    "\t\tdone 3<<SHELLMAN_COLUMN_ROWS",
+    "\\$shellman_column_rows",
+    "SHELLMAN_COLUMN_ROWS",
+    "\tfi",
+    "else",
+    "\tfalse",
+    "fi\n"
   ],
   "description": "for loop in collection"
 }

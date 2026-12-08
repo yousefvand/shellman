@@ -2,8 +2,11 @@
   "prefix": "system uptime seconds",
   "body": [
     "# Use 'fn time format seconds' snippet for formatting",
-    "${1:systemUptime}=\\$(awk '{print \\$1}' /proc/uptime)",
-    "${3:echo \"\\${${1}\\}\"}\n"
+    "if ${1:systemUptime}=\\$(LC_ALL=C awk 'NR == 1 && \\$1 ~ /^[0-9]+([.][0-9]+)?$/ { print \\$1; found=1 } END { if (!found) exit 1 }' /proc/uptime); then",
+    "\t${3:echo \"\\${${1}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "system uptime in seconds."
 }

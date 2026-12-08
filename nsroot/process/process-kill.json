@@ -1,5 +1,18 @@
 {
   "prefix": "process kill",
-  "body": "sudo kill -9 \"\\$(pgrep ${1:processName})\"\n",
-  "description": "kill process by name"
+  "body": [
+    "(\nif shellman_kill_pids=\\$(pgrep -- \"${1:processName}\"); then",
+    "\twhile IFS= read -r shellman_kill_pid; do",
+    "\t\tcase \"$shellman_kill_pid\" in",
+    "\t\t\t\"\"|*[!0-9]*|0*) exit 2 ;;",
+    "\t\t\tesac",
+    "\t\t\tsudo kill -9 -- \"$shellman_kill_pid\" || exit \"$?\"",
+    "\tdone <<EOF",
+    "$shellman_kill_pids",
+    "EOF",
+    "else",
+    "\t(exit \"$?\")",
+    "fi\n)\n"
+  ],
+  "description": "send SIGKILL via sudo to every PID matching the process-name pattern"
 }

@@ -5,8 +5,11 @@
     "system cpu arch"
   ],
   "body": [
-    "${1:arch}=\\$(lscpu | grep 'Architecture' |awk '{print \\$2}' | head -n 1)",
-    "${2:echo \"\\${${1:arch}\\}\"}\n"
+    "if ${1:arch}=\\$(uname -m); then",
+    "\t${2:echo \"\\${${1:arch}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "processor architecture (i.e. x86_64)"
 }

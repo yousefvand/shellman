@@ -4,5 +4,5 @@
     "assign if empty"
   ],
   "body": ": \"\\${${1:variable}:=${2:defaultValue}}\"\n",
-  "description": "assign default value to variable if variable is empty otherwise assign null"
+  "description": "assign a default value if the variable is unset or empty; preserve a nonempty value"
 }

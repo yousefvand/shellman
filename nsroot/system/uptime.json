@@ -1,8 +1,11 @@
 {
   "prefix": "system uptime",
   "body": [
-    "${1:Uptime}=\\$(uptime -p)",
-    "${3:echo \"\\${${1}\\}\"}\n"
-          ],
-          "description": "system uptime. -p: --pretty, -s: since"
+    "if ${1:Uptime}=\\$(uptime -p); then",
+    "\t${3:echo \"\\${${1}\\}\"}",
+    "else",
+    "\t${1}=\\$(exit \"\\$?\")",
+    "fi\n"
+  ],
+  "description": "system uptime. -p: --pretty, -s: since"
 }

@@ -1,8 +1,11 @@
 {
   "prefix": "system memory info",
   "body": [
-    "sysMemory${1|MemTotal,MemFree,MemAvailable,Cached,Buffers,Active,Inactive,SwapTotal,SwapFree,SwapCached|}=\\$(grep '${1}' < /proc/meminfo | awk '{print \\$2}' | head -n 1)",
-    "${2:echo \"\\${sysMemory${1}\\}\"}\n"
+    "if sysMemory${1|MemTotal,MemFree,MemAvailable,Cached,Buffers,Active,Inactive,SwapTotal,SwapFree,SwapCached|}=\\$(awk -v key=\"${1}:\" '\\$1 == key && !found && NF == 3 && \\$2 ~ /^[0-9]+$/ && \\$3 == \"kB\" { print \\$2; found=1 } END { if (!found) exit 1 }' /proc/meminfo); then",
+    "\t${2:echo \"\\${sysMemory${1}\\}\"}",
+    "else",
+    "\tsysMemory${1}=\\$(exit \"\\$?\")",
+    "fi\n"
   ],
   "description": "system memory information in kilobytes (KB)"
 }

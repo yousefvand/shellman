@@ -1,8 +1,8 @@
 {
   "prefix": "fx math product",
   "body": [
-    "# Usage: product int1 int2 ...",
-    "result=\\$(product \\${${1:int1}\\} \\${${2:int2}\\} \\${${3:int3}\\})\n"
+    "# Usage: set int1, int2 and int3 to integers; edit variable names as needed.",
+    "result=\\$(product \"\\${${1:int1}-\\}\" \"\\${${2:int2}-\\}\" \"\\${${3:int3}-\\}\")\n"
   ],
   "description": "call math product function"
 }

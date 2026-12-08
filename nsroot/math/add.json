@@ -1,5 +1,27 @@
 {
   "prefix": "math +",
-  "body": "${1:result}=\\$((${2:int1} + ${3:int2}))\n",
+  "body": [
+    "${1:result}=\\$(",
+    "\tnormalize_integer() {",
+    "\t\tsign=",
+    "\t\tnumber=\\$1",
+    "\t\tcase \"$number\" in",
+    "\t\t\t-*) sign=-; number=\\${number#-} ;;",
+    "\t\t\t+*) number=\\${number#+} ;;",
+    "\t\tesac",
+    "\t\tcase \"$number\" in",
+    "\t\t\t''|*[!0123456789]*) return 2 ;;",
+    "\t\tesac",
+    "\t\tprintf '%s%s' \"$sign\" \"$number\"",
+    "\t}",
+    "\tif ! left=\\$(set -- \"${2:\\$int1}\" \"${3:\\$int2}\" && normalize_integer \"\\$1\" && printf ':' && normalize_integer \"\\$2\"); then",
+    "\t\tprintf '%s\\n' 'Invalid decimal integer' >&2",
+    "\t\texit 2",
+    "\tfi",
+    "\tright=\"\\${left#*:}\"",
+    "\tleft=\"\\${left%%:*}\"",
+    "\tprintf '%s + %s\\n' \"$left\" \"$right\" | LC_ALL=C BC_ENV_ARGS='' BC_LINE_LENGTH=0 bc",
+    ")\n"
+  ],
   "description": "add two variables"
 }

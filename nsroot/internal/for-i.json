@@ -1,7 +1,7 @@
 {
   "prefix": "for i",
   "body": [
-    "for((i=0;i<${1:n};i++)); do",
+    "for ((i=0;i<${1:n};i++)); do",
     "\t${2:echo \"\\${i\\}\"}",
     "done\n"
   ],

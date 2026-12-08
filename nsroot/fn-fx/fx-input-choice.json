@@ -4,10 +4,28 @@
     "fx input choice"
   ],
   "body": [
-    "# Usage: options=(\"one\" \"two\" \"three\"); inputChoice \"Choose:\" 1 \"\\${options[@]}\"; choice=\\$?; echo \"\\${options[\\$choice]}\"",
-    "${1:options}=(${2:\"one\" \"two\" \"three\"})",
-    "inputChoice \"${3:Choose:}\" ${4|0,1,2,3,4,5,6,7,8,9|} \"\\${${1}[@]}\"; choice=\\$?",
-    "echo \"\\${${1}[\\$choice]}\" selected\n"
+    "# Usage: define inputChoice, then select from the array below (zero-based starting index).",
+    "# Array names choice and choice_diagnostic are reserved for the selection result.",
+    "# shellcheck disable=SC2194 # the snippet substitutes the literal array name",
+    "case '${1:options}' in",
+    "\tchoice|choice_diagnostic)",
+    "\t\tprintf '%s\\n' 'inputChoice: reserved options array name' >&2",
+    "\t\t(exit 2) ;;",
+    "\t*)",
+    "\t${1:options}=(${2:\"one\" \"two\" \"three\"})",
+    "\tchoice=0",
+    "\t{ choice_diagnostic=\\$(inputChoice \"${3:Choose:}\" \"${4|0,1,2,3,4,5,6,7,8,9|}\" \"\\${${1}[@]}\" 2>&1 >&3) || choice=\\$?; } 3>&1",
+    "\tif [[ -n \\$choice_diagnostic ]]; then",
+    "\t\tprintf '%s\\n' \"\\$choice_diagnostic\" >&2",
+    "\t\t(exit \"\\$((choice == 0 ? 1 : choice))\")",
+    "\telif (( choice >= \\${#${1}[@]} )); then",
+    "\t\tprintf 'inputChoice: invalid returned index: %s\\n' \"\\$choice\" >&2",
+    "\t\t(exit \"\\$((choice == 0 ? 1 : choice))\")",
+    "\telse",
+    "\t\tprintf '%s selected\\n' \"\\${${1}[\\$choice]}\"",
+    "\tfi",
+    "\t\t;;",
+    "esac\n"
   ],
   "description": "call input choice function"
 }

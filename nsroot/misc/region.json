@@ -8,5 +8,5 @@
     "$0",
     "# <<<<<<<<<<<<<<<<<<<<<<<< ${1} <<<<<<<<<<<<<<<<<<<<<<<<"
   ],
-  "description": "comment out a special region (i.e. variable declarations)"
+  "description": "mark a named code section with comment delimiters without disabling its contents"
 }

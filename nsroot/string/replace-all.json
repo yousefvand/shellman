@@ -1,5 +1,25 @@
 {
   "prefix": "string replace all",
-  "body": "${1:result}=\"${${2:string}//\\$${3:old}/\\$${4:new}}\"\n",
+  "body": [
+    "${1:result}=\\$(",
+    "\tset -- \"\\$${2:string}\" \"\\$${3:old}\" \"\\$${4:new}\"",
+    "\tshellman_rest=\"\\$1\"",
+    "\tshellman_old=\"\\$2\"",
+    "\tshellman_new=\"\\$3\"",
+    "\tif [ -n \"\\$shellman_old\" ]; then",
+    "\t\twhile :; do",
+    "\t\t\tcase \"\\$shellman_rest\" in",
+    "\t\t\t\t*\"\\$shellman_old\"*)",
+    "\t\t\t\t\tprintf '%s%s' \"\\${shellman_rest%%\"\\$shellman_old\"*\\}\" \"\\$shellman_new\"",
+    "\t\t\t\t\tshellman_rest=\\${shellman_rest#*\"\\$shellman_old\"\\}",
+    "\t\t\t\t\t;;",
+    "\t\t\t\t*) break ;;",
+    "\t\t\tesac",
+    "\t\tdone",
+    "\tfi",
+    "\tprintf '%s.' \"\\$shellman_rest\"",
+    ")",
+    "${1:result}=\\${${1:result}%.\\}\n"
+  ],
   "description": "find all occurrences of a substring and replace them"
 }

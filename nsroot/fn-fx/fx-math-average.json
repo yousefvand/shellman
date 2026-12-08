@@ -1,8 +1,8 @@
 {
   "prefix": "fx math average",
   "body": [
-    "# Usage: average int1 int2 ...",
-    "result=\\$(average \"\\${${1:int1}\\}\" \"\\${${2:int2}\\}\" \"\\${${3:int3}\\}\")\n"
+    "# Usage: set int1, int2 and int3 to integers; edit variable names as needed.",
+    "result=\\$(average \"\\${${1:int1}-\\}\" \"\\${${2:int2}-\\}\" \"\\${${3:int3}-\\}\")\n"
   ],
   "description": "call math average function"
 }

@@ -1,5 +1,5 @@
 {
   "prefix": "git commit list notPushed",
-  "body": "git log origin/master..HEAD\n",
-  "description": "list non pushed commits."
+  "body": "# Compare with the locally recorded upstream; fetch separately for fresh remote data.\ngit log '@{upstream}..HEAD' --\n",
+  "description": "list commits reachable from HEAD but not the locally recorded upstream; fetch separately for current remote data."
 }

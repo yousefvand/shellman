@@ -1,11 +1,11 @@
 {
   "prefix": "http POST file",
   "body": [
-    "curl --request POST -sL \\",
+    "curl -q --request POST -sS --no-location --fail --globoff --proto '=http,https' \\",
     "\t--user-agent '${1|Shellman,Your custom user agent|}' \\",
     "\t--url ${2|'http://example.com',\"${url}\"|} \\",
-    "\t--form ${3|'key=value',\"${key}\"=\"${value}\"|} \\",
-    "\t--form ${4|'file=@/path/to/file',file=@\"${pathToFile}\"|}\n"
+    "\t--form-string ${3|'key=value',\"${key}=${value}\"|} \\",
+    "\t--form ${4|'file=@/path/to/file',\"file=@\\\"${pathToFile}\\\"\"|}\n"
   ],
   "description": "send file with http POST, using curl"
 }

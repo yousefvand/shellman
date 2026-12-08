@@ -1,5 +1,5 @@
 {
   "prefix": "git branch push",
-  "body": "git push origin ${1:branchName}\n",
+  "body": "(\n    push_branch=\"${1:branchName}\"\n    git check-ref-format \"refs/heads/\\$push_branch\" &&\n    git show-ref --verify --quiet \"refs/heads/\\$push_branch\" &&\n        git push --no-follow-tags --no-mirror --no-tags --no-force -- origin \"refs/heads/\\${push_branch\\}:refs/heads/\\$push_branch\"\n)\n",
   "description": "push branch to remote."
 }

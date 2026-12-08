@@ -1,5 +1,5 @@
 {
   "prefix": "iff not",
-  "body": "[ ${1:condition} ] || ${2:command}\n",
+  "body": "[ ${1:-n \"\"} ] || ${2::}\n",
   "description": "if condition is false then run command (short circuit)"
 }

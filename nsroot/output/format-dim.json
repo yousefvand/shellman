@@ -1,5 +1,5 @@
 {
   "prefix": "format dim",
-  "body": "echo \"\\$(tput dim)\"${1:dimmed text}\"\\$(tput sgr0)\"\n",
-  "description": "write in dim"
+  "body": "printf '%s%s%s\\n' \"\\$(tput dim)\" \"${1:dimmed text}\" \"\\$(tput sgr0)\"\n",
+  "description": "write text with reduced terminal intensity"
 }
